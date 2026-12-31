@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Six sessions on building a data and AI academy: start from the job, a skills matrix, paths for different roles, practice on real work, a fair test of whether it worked, and running it for a year. With a planner that runs in your browser. Free, by Phoebe Fu.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Learn Data and AI Academy with Phoebe">
+<meta property="og:description" content="How do you train a whole company and show that it worked? Plan 850 people on a bench, then test your own result.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-data-ai-academy-with-phoebe/">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-data-ai-academy-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Learn Data and AI Academy with Phoebe">
+<meta name="twitter:description" content="A skills matrix, a planner with real dates, and a fair test of whether the training worked.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-data-ai-academy-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Learn Data and AI Academy with Phoebe</title>
+<link rel="stylesheet" href="assets/style.css?v=1">
+<style>
+
+  .stats-row { display: flex; gap: 2.4rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 2.1rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: .72rem; opacity: 1; text-transform: uppercase; letter-spacing: .09em; font-weight: 600; }
+
+  .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .course-card {
+    border: 1px solid var(--hairline);
+    border-top: 4px solid var(--diff, var(--indigo));
+    border-radius: var(--radius);
+    padding: 1.2rem 1.3rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    text-decoration: none;
+    color: var(--ink);
+    background: #fff;
+    transition: box-shadow .15s ease, border-color .15s ease, transform .15s ease;
+    position: relative;
+  }
+  .course-card:hover { border-color: var(--indigo-soft); border-top-color: var(--diff, var(--indigo)); box-shadow: 0 8px 28px rgba(var(--shadow-rgb),.16); transform: translateY(-3px); }
+  .course-card .cicon { font-size: 1.7rem; line-height: 1; }
+  .course-card .cnum { font-size: .72rem; font-weight: 700; color: var(--indigo); text-transform: uppercase; letter-spacing: .1em; }
+  .course-card h3 { font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
+  .course-card p { font-size: .85rem; color: var(--muted); flex: 1; }
+  .course-card .meta { display: flex; gap: .4rem; flex-wrap: wrap; }
+
+  .diff-legend { display: flex; gap: 1rem; margin-top: 1.6rem; font-size: .74rem; color: var(--muted); font-weight: 600; flex-wrap: wrap; }
+  .diff-legend i { display: inline-block; width: .85rem; height: .35rem; border-radius: 999px; margin-right: .35rem; vertical-align: middle; }
+
+  .paths { margin-top: 2.6rem; }
+  .paths h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .3rem; }
+  .paths .plede { color: var(--muted); font-size: .92rem; margin-bottom: .8rem; }
+  .path { display: flex; gap: .55rem; align-items: center; padding: .75rem 0; border-bottom: .5px solid var(--hairline); flex-wrap: wrap; }
+  .path:last-child { border-bottom: none; }
+  .path b { min-width: 15.5rem; font-size: .9rem; }
+  .path .pstep { background: var(--indigo-50); color: var(--indigo-deep); border-radius: 999px; padding: .16rem .68rem; font-weight: 700; font-size: .8rem; text-decoration: none; transition: all .12s ease; }
+  .path .pstep:hover { background: var(--indigo); color: #fff; }
+  .path .parr { color: var(--muted); font-weight: 700; }
+
+  .mm-section { margin-top: 1.6rem; }
+  .mm-section h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .2rem; }
+  .mm-section .mm-lede { color: var(--muted); font-size: .92rem; margin-bottom: .4rem; }
+  .mm-wrap { border: 1px solid var(--hairline); border-radius: var(--radius); background: linear-gradient(180deg,#fff,var(--indigo-50)); padding: .6rem; overflow-x: auto; }
+  .mm-svg { width: 100%; height: auto; display: block; max-width: 60rem; margin: 0 auto; min-width: 34rem; }
+  .mm-link { cursor: pointer; text-decoration: none; }
+  .mm-node rect { transition: opacity .15s ease, filter .15s ease; }
+  .mm-node text { pointer-events: none; }
+  .mm-link:hover .mm-node rect { filter: brightness(1.06); }
+  .mm-edge { transition: opacity .15s ease; }
+
+  .not-this { border: 1px solid var(--hairline); border-left: 4px solid var(--clay); border-radius: var(--radius); background: #fff; padding: 1.1rem 1.3rem; margin-top: 1.2rem; }
+  .not-this h3 { font-size: .95rem; font-weight: 800; margin-bottom: .5rem; }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn with Phoebe · Leadership</div>
+    <h1>Learn <span class="accent">Data and AI Academy</span> with Phoebe</h1>
+    <p class="sub">The board wants everybody to be good with data and AI. How do you train a whole company, and how do you show that it worked? Six sessions take you from the first request to a plan with dates, a fair test, and a report that you can defend.</p>
+    <div class="stats-row">
+      <div class="stat"><b data-count="6">6</b><span>sessions</span></div>
+      <div class="stat"><b data-count="850">850</b><span>constructed people</span></div>
+      <div class="stat"><b data-count="7">7</b><span>roles in the planner</span></div>
+      <div class="stat"><b data-count="6">6</b><span>skills in the matrix</span></div>
+      <div class="stat"><b data-count="45">45</b><span>min per session</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>The six sessions 🎯 <span style="font-size:.85rem;font-weight:600;color:var(--muted)">· from a request to a result</span></h2>
+      <p class="plede">The case is <strong>Estuary Water</strong>, a constructed water company with 850 people, two trainers and a dry season in which nobody has time. For leaders, HR and data leads. No code.</p>
+    </div>
+
+    <div class="course-grid">
+      <a class="course-card" href="courses/01-start-from-the-job.html" style="--diff:#34D399">
+        <span class="cicon">🧭</span>
+        <span class="cnum">Session 1 · foundations</span>
+        <h3>Start from the job, not the course</h3>
+        <p>Trace a request back to a piece of work. Compare eight requests by the hours that a skill can really give back. See what EU law asks for since 2026.</p>
+        <span class="meta"><span class="pill amber">▶ Start here</span></span>
+      </a>
+      <a class="course-card" href="courses/02-the-skills-matrix.html" style="--diff:#34D399">
+        <span class="cicon">🧩</span>
+        <span class="cnum">Session 2 · foundations</span>
+        <h3>The skills matrix</h3>
+        <p>Seven roles, six skills, five levels you can see. Turn gaps into hours, and find out why 24 analysts score themselves higher than a small task does.</p>
+        <span class="meta"><span class="pill">850 people, one table</span></span>
+      </a>
+      <a class="course-card" href="courses/03-paths-for-different-roles.html" style="--diff:#FBBF24">
+        <span class="cicon">🛤️</span>
+        <span class="cnum">Session 3 · core</span>
+        <h3>Paths for different roles</h3>
+        <p>One course for everybody wastes three hours in four. Build a path for each role, share the steps that are the same, and choose broad or deep.</p>
+        <span class="meta"><span class="pill">paths, not a catalogue</span></span>
+      </a>
+      <a class="course-card" href="courses/04-practice-on-real-work.html" style="--diff:#FB923C">
+        <span class="cicon">🗓️</span>
+        <span class="cnum">Session 4 · bench night</span>
+        <h3>Practice on real work</h3>
+        <p>Practice on real tasks, with somebody who checks. Then the planner: training order, hours, a ready date for every role, and two bad ideas with their price.</p>
+        <span class="meta"><span class="pill amber">★ the bench</span></span>
+      </a>
+      <a class="course-card" href="courses/05-did-it-change-anything.html" style="--diff:#FB923C">
+        <span class="cicon">🔍</span>
+        <span class="cnum">Session 5 · applied</span>
+        <h3>Did it change anything?</h3>
+        <p>A course that does nothing can still look like 5 points of progress. See four ways to measure, and the one that holds up.</p>
+        <span class="meta"><span class="pill">a fair comparison</span></span>
+      </a>
+      <a class="course-card" href="courses/06-run-it-for-a-year.html" style="--diff:#F87171">
+        <span class="cicon">🌱</span>
+        <span class="cnum">Session 6 · advanced</span>
+        <h3>Run it for a year</h3>
+        <p>People leave and skills fade. Keep the result alive for a year, tell the board what it cost, and decide what to stop.</p>
+        <span class="meta"><span class="pill">keep, change, stop</span></span>
+      </a>
+    </div>
+
+    <div class="diff-legend">
+      <span><i style="background:#34D399"></i>foundations</span>
+      <span><i style="background:#FBBF24"></i>core</span>
+      <span><i style="background:#FB923C"></i>applied</span>
+      <span><i style="background:#F87171"></i>advanced</span>
+    </div>
+  </section>
+
+  <section class="section mm-section">
+    <h2>The knowledge map 🧠</h2>
+    <p class="mm-lede">All six sessions at a glance. Hover over a session to see its ideas. Click any box to open it.</p>
+    <div class="mm-wrap"><div id="mindmap"></div></div>
+  </section>
+
+  <section class="section" id="passport">
+    <div class="paths" style="margin-top:0">
+      <h2>Your passport 🎫</h2>
+      <p class="plede">Clear all three quiz questions in a session and it gets stamped. Six stamps means you can trace a request, fill a matrix, build a path, plan the dates, test the result and run the year. Stamps live in this browser only.</p>
+    </div>
+    <div class="pp-strip"></div>
+  </section>
+
+  <section class="section">
+    <div class="not-this">
+      <h3>What this is not, so you land in the right place 🧭</h3>
+      <div class="tablescroll"><table class="clean">
+        <tr><th>If your question is</th><th>Go here instead</th></tr>
+        <tr><td>How do I design and run one good session?</td><td><a href="https://phoebefu6.github.io/learn-course-design-with-phoebe/">Course Design&nbsp;↗</a></td></tr>
+        <tr><td>I want to learn to work with data myself</td><td><a href="https://phoebefu6.github.io/learn-data-literacy-with-phoebe/">Data Literacy&nbsp;↗</a></td></tr>
+        <tr><td>What should people know about AI?</td><td><a href="https://phoebefu6.github.io/learn-ai-literacy-with-phoebe/">AI Literacy&nbsp;↗</a></td></tr>
+        <tr><td>The tool is there and nobody uses it</td><td><a href="https://phoebefu6.github.io/learn-change-management-with-phoebe/">Change Management&nbsp;↗</a></td></tr>
+        <tr><td>Should I hire people with these skills?</td><td><a href="https://phoebefu6.github.io/learn-hiring-data-team-with-phoebe/">Hiring a Data Team&nbsp;↗</a></td></tr>
+        <tr><td>How do I plan the growth of one person?</td><td><a href="https://phoebefu6.github.io/learn-performance-management-with-phoebe/courses/b4-growth-plans.html">Performance Management, growth plans&nbsp;↗</a></td></tr>
+        <tr><td><strong>I have to train a whole company, with a plan, dates and proof.</strong></td><td><strong>you are in the right place</strong></td></tr>
+      </table></div>
+      <p style="margin-top:.7rem;font-size:.86rem;color:var(--muted)"><strong>Not covered:</strong> choosing a learning platform, certificates, pay and grading, public funding, and legal advice.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paths">
+      <h2>Choose your path 🗺️</h2>
+      <p class="plede">Three ways in, depending on what you have to do on Monday.</p>
+      <div class="path"><b>🧭 I just got the order: build an academy</b>
+        <a class="pstep" href="courses/01-start-from-the-job.html">1</a><span class="parr">→</span>
+        <a class="pstep" href="courses/02-the-skills-matrix.html">2</a><span class="parr">→</span>
+        <a class="pstep" href="courses/04-practice-on-real-work.html">4</a>
+        <span style="font-size:.82rem;color:var(--muted)">the job, the matrix, a plan with dates</span>
+      </div>
+      <div class="path"><b>🔍 I have to show that it worked</b>
+        <a class="pstep" href="courses/01-start-from-the-job.html">1</a><span class="parr">→</span>
+        <a class="pstep" href="courses/05-did-it-change-anything.html">5</a><span class="parr">→</span>
+        <a class="pstep" href="courses/06-run-it-for-a-year.html">6</a>
+        <span style="font-size:.82rem;color:var(--muted)">what should change, a fair test, an honest report</span>
+      </div>
+      <div class="path"><b>🎯 The whole way</b>
+        <a class="pstep" href="courses/01-start-from-the-job.html">1</a><span class="parr">→</span>
+        <a class="pstep" href="courses/02-the-skills-matrix.html">2</a><span class="parr">→</span>
+        <a class="pstep" href="courses/03-paths-for-different-roles.html">3</a><span class="parr">→</span>
+        <a class="pstep" href="courses/04-practice-on-real-work.html">4</a><span class="parr">→</span>
+        <a class="pstep" href="courses/05-did-it-change-anything.html">5</a><span class="parr">→</span>
+        <a class="pstep" href="courses/06-run-it-for-a-year.html">6</a>
+        <span style="font-size:.82rem;color:var(--muted)">from the first request to the second year</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>What is honest here 🧾</h2>
+      <p class="plede">Training research is contested, and much of it comes from people who sell training. So each claim has a status.</p>
+    </div>
+    <div class="tablescroll"><table class="clean">
+      <tr><th>Claim</th><th>Status</th></tr>
+        <tr><td>Every hour, date and total in the widgets</td><td><strong>Really computed</strong> in your browser. A separate Python version gives the same 4,272 values</td></tr>
+        <tr><td>Estuary Water, its people, levels, hours and costs</td><td><strong>Constructed.</strong> The hours for each level are assumptions, not a published standard. Use your own</td></tr>
+        <tr><td>The planner</td><td><strong>Simplified.</strong> A role learns as one group, from one level, and nobody misses a class. Real plans take longer</td></tr>
+        <tr><td>The UK, Singapore and US examples</td><td><strong>Real and public,</strong> with links. Company success stories are marked as told by the company</td></tr>
+        <tr><td>A good course rating means that people learned</td><td><strong>Contested, and the evidence is weak.</strong> Session 5 shows what the reviews say</td></tr>
+        <tr><td>Papers we could not open in full</td><td><strong>Named beside the claim</strong> as abstract only or reported</td></tr>
+        <tr><td>The EU duty on AI literacy</td><td><strong>Read at the Commission on 31 December 2026.</strong> A summary, not legal advice. Check it again before you act</td></tr>
+    </table></div>
+  </section>
+
+  <footer class="pagefoot">
+    <span>learn-data-ai-academy-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span>Neighbours on the shelf: <a href="https://phoebefu6.github.io/learn-course-design-with-phoebe/">Course Design&nbsp;↗</a> &nbsp;·&nbsp; <a href="https://phoebefu6.github.io/learn-change-management-with-phoebe/">Change Management&nbsp;↗</a> &nbsp;·&nbsp; <a href="https://phoebefu6.github.io/learn-hiring-data-team-with-phoebe/">Hiring a Data Team&nbsp;↗</a></span>
+  </footer>
+
+</main>
+
+<script>
+window.MINDMAP_DATA = {
+ "title": "Data and AI\nAcademy",
+ "centerColor": "#09346D",
+ "sessions": [
+  {
+   "label": "Start from\nthe job",
+   "href": "courses/01-start-from-the-job.html",
+   "color": "#34D399",
+   "concepts": [
+    {
+     "label": "Read from the right",
+     "href": "courses/01-start-from-the-job.html"
+    },
+    {
+     "label": "Hours a skill can fix",
+     "href": "courses/01-start-from-the-job.html"
+    },
+    {
+     "label": "The EU duty, now",
+     "href": "courses/01-start-from-the-job.html"
+    }
+   ]
+  },
+  {
+   "label": "The skills\nmatrix",
+   "href": "courses/02-the-skills-matrix.html",
+   "color": "#34D399",
+   "concepts": [
+    {
+     "label": "Levels you can see",
+     "href": "courses/02-the-skills-matrix.html"
+    },
+    {
+     "label": "Gaps into hours",
+     "href": "courses/02-the-skills-matrix.html"
+    },
+    {
+     "label": "Asked or tested",
+     "href": "courses/02-the-skills-matrix.html"
+    }
+   ]
+  },
+  {
+   "label": "Paths for\ndifferent roles",
+   "href": "courses/03-paths-for-different-roles.html",
+   "color": "#FBBF24",
+   "concepts": [
+    {
+     "label": "One course for all?",
+     "href": "courses/03-paths-for-different-roles.html"
+    },
+    {
+     "label": "Shared steps",
+     "href": "courses/03-paths-for-different-roles.html"
+    },
+    {
+     "label": "Broad or deep",
+     "href": "courses/03-paths-for-different-roles.html"
+    }
+   ]
+  },
+  {
+   "label": "Practice on\nreal work",
+   "href": "courses/04-practice-on-real-work.html",
+   "color": "#FB923C",
+   "concepts": [
+    {
+     "label": "Task, check, correct",
+     "href": "courses/04-practice-on-real-work.html"
+    },
+    {
+     "label": "Trainers or time",
+     "href": "courses/04-practice-on-real-work.html"
+    },
+    {
+     "label": "Two bad ideas",
+     "href": "courses/04-practice-on-real-work.html"
+    }
+   ]
+  },
+  {
+   "label": "Did it change\nanything?",
+   "href": "courses/05-did-it-change-anything.html",
+   "color": "#FB923C",
+   "concepts": [
+    {
+     "label": "Ratings are not results",
+     "href": "courses/05-did-it-change-anything.html"
+    },
+    {
+     "label": "Who answered?",
+     "href": "courses/05-did-it-change-anything.html"
+    },
+    {
+     "label": "A fair comparison",
+     "href": "courses/05-did-it-change-anything.html"
+    }
+   ]
+  },
+  {
+   "label": "Run it for\na year",
+   "href": "courses/06-run-it-for-a-year.html",
+   "color": "#F87171",
+   "concepts": [
+    {
+     "label": "The result leaks",
+     "href": "courses/06-run-it-for-a-year.html"
+    },
+    {
+     "label": "The calendar",
+     "href": "courses/06-run-it-for-a-year.html"
+    },
+    {
+     "label": "An honest report",
+     "href": "courses/06-run-it-for-a-year.html"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="assets/mindmap.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>
